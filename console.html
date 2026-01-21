@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Mock CRM Console</title>
+  <link rel="stylesheet" href="assets/styles.css"/>
+</head>
+<body>
+  <header>
+    <h1>Mock CRM</h1>
+    <div id="global-search"><input id="q" placeholder="Search accounts, contacts..."/></div>
+    <a class="btn" href="search.html?q=ACME">Search</a>
+  </header>
+  <nav class="navbar">
+    <a href="home.html">Home</a>
+    <a href="accounts.html">Accounts</a>
+    <a href="contacts.html">Contacts</a>
+  </nav>
+  <main>
+    <div id="mount"></div>
+  </main>
+  <div class="footer">Mock CRM Console · Same-tab navigation for iframe testing</div>
+  <script>
+    // Simple router: load target page into #mount based on ?page=...
+    const params = new URLSearchParams(location.search);
+    const page = params.get('page') || 'home.html';
+    const mount = document.getElementById('mount');
+
+    function load(p){
+      fetch(p).then(r=>r.text()).then(html=>{
+        mount.innerHTML = html;
+      }).catch(()=>{mount.innerHTML='<div class="card">Failed to load '+p+'</div>';});
+    }
+
+    // Intercept navbar clicks to keep within console frame
+    document.querySelector('.navbar').addEventListener('click', (e)=>{
+      if(e.target.tagName==='A'){
+        e.preventDefault();
+        load(e.target.getAttribute('href'));
+      }
+    });
+
+    // Initial load
+    load(page);
+  </script>
+</body>
+</html>

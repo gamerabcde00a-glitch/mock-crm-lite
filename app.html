@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Mock CRM App — Landing</title>
+  <link rel="stylesheet" href="assets/styles.css"/>
+</head>
+<body>
+  <header>
+    <h1>Mock CRM — App Launcher</h1>
+  </header>
+  <main>
+    <div class="card">
+      <p>This landing page is intended to be opened in a <strong>new browser tab</strong> via Genesys BR_URLPop.</p>
+      <p>Use the buttons below to enter the app either directly (flat pages) or inside the console shell.</p>
+      <p class="small">ANI: <span id="ani">(n/a)</span></p>
+      <p>
+        <a class="btn" href="home.html">Open Home</a>
+        <a class="btn" href="accounts.html">Open Accounts</a>
+        <a class="btn" href="contacts.html">Open Contacts</a>
+        <a class="btn" href="console.html?page=home.html">Open Console (Framed)</a>
+      </p>
+    </div>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    document.getElementById('ani').textContent = params.get('ani') || 'Unknown';
+  </script>
+</body>
+</html>

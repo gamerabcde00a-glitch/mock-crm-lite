@@ -1,0 +1,19 @@
+<div class="card">
+  <h2>Global Search Results</h2>
+  <p class="small">Query: <span id="q">(n/a)</span></p>
+  <div class="card">
+    <h3>Accounts</h3>
+    <ul>
+      <li><a href="account.html?id=ACME-001">ACME Corporation</a></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Contacts</h3>
+    <ul>
+      <li><a href="contact.html?id=CONT-1001">Jane Smith (ACME)</a></li>
+    </ul>
+  </div>
+  <script>
+    const p=new URLSearchParams(location.search); document.getElementById('q').textContent=p.get('q')||'(n/a)';
+  </script>
+</div>
